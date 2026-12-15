@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://averyduffin.github.io/classics-reimagined/sitemap.xml

@@ -1,0 +1,894 @@
+/* Classics Reimagined: shared styles for every page.
+   Fonts are self-hosted in fonts/ (SIL Open Font License): Fraunces for display, Source Sans 3 for text.
+   Each page's <body> picks a palette: no class = the brand (warm paper), .theme-sea = the Treasure Island and
+   Zombies books (night sea and lantern light), .theme-star = the Neverland Saga (deep space and starlight).
+   The games use the same variables, so they follow their book's palette. All text pairs are 4.5:1 or better. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Brand palette (home page). */
+  --paper: #f5efe4;       /* page background */
+  --paper-dark: #e9e0cf;  /* hover / raised */
+  --card: #fffcf6;        /* panels */
+  --ink: #1d1a16;         /* text, 15:1 on --paper */
+  --muted: #5a5249;       /* secondary text, 7:1 on --paper */
+  --line: #d9cdb8;
+  --link: #8c2f1c;        /* 7:1 on --paper */
+  --accent: #1f2a44;      /* buttons */
+  --accent-dark: #34436a; /* button hover */
+  --on-accent: #ffffff;   /* button text, 13:1 on --accent */
+  --glow: rgba(29, 26, 22, 0.35);
+
+  /* Series palettes, also used for the bands on the home page. */
+  --sea-0: #0b171c;
+  --sea-1: #12262d;
+  --sea-2: #1b3740;
+  --lantern: #f0b54a;
+  --star-0: #0a0b22;
+  --star-1: #141738;
+  --star-2: #1f2350;
+  --starlight: #c9d4ff;
+}
+
+.theme-sea {
+  --paper: var(--sea-0);
+  --paper-dark: var(--sea-2);
+  --card: var(--sea-1);
+  --ink: #ede6d4;          /* 15:1 on --sea-0 */
+  --muted: #b4c3c1;        /* 10:1 on --sea-0 */
+  --line: #2d4b55;
+  --link: #f6c869;         /* 11:1 on --sea-0 */
+  --accent: var(--lantern);
+  --accent-dark: #ffcb6b;
+  --on-accent: #1b1204;    /* 10:1 on --lantern */
+  --glow: rgba(240, 181, 74, 0.22);
+}
+
+.theme-star {
+  --paper: var(--star-0);
+  --paper-dark: var(--star-2);
+  --card: var(--star-1);
+  --ink: #eceaf8;          /* 16:1 on --star-0 */
+  --muted: #bcbbdb;        /* 10:1 on --star-0 */
+  --line: #30356b;
+  --link: var(--starlight);/* 13:1 on --star-0 */
+  --accent: var(--starlight);
+  --accent-dark: #e2e8ff;
+  --on-accent: #14123a;    /* 12:1 on --starlight */
+  --glow: rgba(201, 212, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 72;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- header and footer ---------- */
+
+.site-header {
+  background: #13110e;
+  color: #f5efe4;
+}
+
+.theme-sea .site-header { background: #060e11; }
+.theme-star .site-header { background: #05061a; }
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+}
+
+.site-header a {
+  color: #f5efe4;
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.site-header .site-name {
+  margin-right: auto;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.site-header .site-name small {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cfc6b6;
+  margin-left: 0.5rem;
+}
+
+.site-header :focus-visible {
+  outline-color: #f5efe4;
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding: 2.5rem 1.25rem;
+  background: #13110e;
+  color: #cfc6b6;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: #f5efe4;
+}
+
+.site-footer :focus-visible {
+  outline-color: #f5efe4;
+}
+
+.site-footer .brand {
+  margin: 0 0 0.25rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: #f5efe4;
+}
+
+/* ---------- buttons ---------- */
+
+.button,
+.buy {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 6px 20px -8px var(--glow);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.button:hover,
+a.buy:hover {
+  background: var(--accent-dark);
+  color: var(--on-accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.button.ghost {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.button.ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.buy {
+  padding: 1rem 2.25rem;
+  font-size: 1.2rem;
+}
+
+.buy.disabled {
+  background: transparent;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 2px var(--line);
+  cursor: default;
+}
+
+/* ---------- covers ---------- */
+
+.cover {
+  display: block;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 24px -6px rgba(0, 0, 0, 0.45),
+    0 30px 60px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- home: hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 110%, rgba(240, 181, 74, 0.18), transparent 55%),
+    radial-gradient(ellipse at 90% -10%, rgba(201, 212, 255, 0.16), transparent 55%),
+    linear-gradient(115deg, var(--sea-1) 0%, #121a30 55%, var(--star-1) 100%);
+  color: #f3eee4;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero .eyebrow {
+  color: #e8c97e;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #f0c66a;
+}
+
+.hero .lede {
+  max-width: 34rem;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 1.2rem;
+  color: #d9d3c6;
+}
+
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero .button {
+  --accent: #f0b54a;
+  --accent-dark: #ffcb6b;
+  --on-accent: #1b1204;
+}
+
+.hero :focus-visible {
+  outline-color: #f3eee4;
+}
+
+/* Three covers, fanned. */
+.cover-fan {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cover-fan li {
+  width: 38%;
+  max-width: 13rem;
+  margin: 0 -4%;
+}
+
+.cover-fan li:nth-child(1) { transform: rotate(-7deg) translateY(6%); }
+.cover-fan li:nth-child(2) { z-index: 1; width: 44%; max-width: 15rem; }
+.cover-fan li:nth-child(3) { transform: rotate(7deg) translateY(6%); }
+
+.cover-fan a {
+  display: block;
+  transition: transform 0.2s;
+}
+
+.cover-fan a:hover {
+  transform: translateY(-6px);
+}
+
+@media (min-width: 52rem) {
+  .hero .wrap {
+    grid-template-columns: 1.05fr 1fr;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* ---------- home: series bands ---------- */
+
+.band {
+  padding: 4rem 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.theme-sea.band {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(240, 181, 74, 0.1), transparent 50%),
+    linear-gradient(var(--sea-1), var(--sea-0));
+}
+
+.theme-star.band {
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(201, 212, 255, 0.1), transparent 50%),
+    linear-gradient(var(--star-1), var(--star-0));
+}
+
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.band-head h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+}
+
+.band-head p {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.band-head .eyebrow {
+  margin-bottom: 0.4rem;
+  color: var(--link);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 2rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-card a.cover-link {
+  display: block;
+  transition: transform 0.2s;
+}
+
+.book-card a.cover-link:hover {
+  transform: translateY(-6px);
+}
+
+.book-card .cover {
+  width: 100%;
+}
+
+.book-card h3 {
+  margin: 1.1rem 0 0.25rem;
+  font-size: 1.3rem;
+}
+
+.book-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.book-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.book-card .card-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+
+@media (min-width: 40rem) {
+  .shelf {
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 2.5rem 2rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .site-header nav { gap: 0.25rem 1rem; }
+  .site-header .site-name { font-size: 1.1rem; }
+  .book-card h3 { font-size: 1.1rem; }
+}
+
+/* ---------- home: games ---------- */
+
+.games {
+  padding: 4rem 0 0;
+}
+
+.games .band-head h2 {
+  color: var(--ink);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line), 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+}
+
+.game-card.theme-sea,
+.game-card.theme-star {
+  background: var(--card);
+}
+
+.game-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.game-card p {
+  margin: 0 0 0.75rem;
+}
+
+.game-card .from {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.game-card .button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ---------- home: about ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 4rem;
+}
+
+.about h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.9rem;
+}
+
+.about p {
+  margin: 0 0 0.75rem;
+  max-width: 38rem;
+}
+
+.about svg {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (min-width: 46rem) {
+  .about {
+    grid-template-columns: 15rem 1fr;
+    gap: 3rem;
+  }
+}
+
+/* ---------- book page ---------- */
+
+.book-hero {
+  background:
+    radial-gradient(ellipse at 20% 0%, var(--glow), transparent 60%),
+    linear-gradient(var(--card), var(--paper));
+}
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.book .cover {
+  width: 100%;
+  max-width: 19rem;
+  margin: 0 auto;
+}
+
+.book h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 500;
+}
+
+.book .subtitle {
+  margin: 0.5rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.hook {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.blurb p {
+  margin: 0 0 1rem;
+  max-width: 38rem;
+}
+
+.buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 1.75rem 0 1rem;
+}
+
+.buy-row .note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.facts {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 50rem) {
+  .book {
+    grid-template-columns: 19rem 1fr;
+    gap: 3.5rem;
+    padding-top: 4rem;
+  }
+
+  .book .cover {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.game-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.game-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+.game-panel p {
+  margin: 0 0 0.75rem;
+  max-width: 38rem;
+}
+
+@media (min-width: 46rem) {
+  .game-panel {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.series-nav {
+  margin-top: 3rem;
+}
+
+.series-nav h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.series-nav ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.series-nav li > * {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 0.6rem;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.series-nav a:hover {
+  background: var(--card);
+}
+
+.series-nav img {
+  width: 3rem;
+  border-radius: 2px;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.6);
+}
+
+.series-nav [aria-current] {
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.series-nav .num {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- game pages ---------- */
+
+.game-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 0;
+}
+
+.game-page h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 500;
+  text-align: center;
+}
+
+.game-page > .subtitle {
+  margin: 0.25rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.game-page .how-to h2 {
+  font-size: 1.6rem;
+}
+
+/* The "How to play" screen every game opens with. It sits on top of the board
+   (inside a position: relative wrapper) until Play is pressed. */
+.howto {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow-y: auto;
+  padding: 1.1rem 1.35rem;
+  border-radius: 12px;
+  background: rgba(11, 23, 28, 0.96);
+  box-shadow: inset 0 0 0 1px rgba(240, 181, 74, 0.35);
+  color: #ede6d4;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.theme-star .howto {
+  background: rgba(10, 11, 34, 0.96);
+  box-shadow: inset 0 0 0 1px rgba(201, 212, 255, 0.35);
+  color: #eceaf8;
+}
+
+.howto[hidden] {
+  display: none;
+}
+
+.howto h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--accent);
+}
+
+.howto dl {
+  margin: 0 0 0.85rem;
+}
+
+.howto dt {
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.howto dd {
+  margin: 0 0 0.5rem;
+}
+
+.howto .play {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+
+.howto .play:hover {
+  background: var(--accent-dark);
+}
+
+.howto :focus-visible {
+  outline-color: #ffffff;
+}
+
+.howto-link {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

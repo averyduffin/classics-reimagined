@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zombie Island: The Hunt for Flint's Treasure | Avery Duffin</title>
+  <meta name="description" content="A free turn-based browser game based on Treasure Island and Zombies. Grab Flint's treasure and get back to the boat before the dead catch you.">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="../shared/board3d.css">
+  <link rel="canonical" href="https://averyduffin.github.io/classics-reimagined/games/zombie-island/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avery Duffin | Classics Reimagined">
+  <meta property="og:title" content="Zombie Island: The Hunt for Flint's Treasure | Avery Duffin">
+  <meta property="og:description" content="A free turn-based browser game based on Treasure Island and Zombies. Grab Flint's treasure and get back to the boat before the dead catch you.">
+  <meta property="og:url" content="https://averyduffin.github.io/classics-reimagined/games/zombie-island/index.html">
+  <meta property="og:image" content="https://averyduffin.github.io/classics-reimagined/images/covers/treasure-island-and-zombies.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Cloudflare Web Analytics (free, no cookies). `npm run build` copies this file into the <head> of every page.
+     To turn it on: Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site, copy the token,
+     paste it in place of YOUR_TOKEN_HERE below, and remove the "<!--" and "-->" around the script line. -->
+<!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script> -->
+</head>
+<body class="theme-sea">
+  <a class="skip" href="#main">Skip to the game</a>
+  <header class="site-header">
+    <nav aria-label="Site">
+      <a class="site-name" href="../../index.html">Classics Reimagined</a>
+      <a href="../../books/treasure-island-and-zombies.html">Treasure Island and Zombies</a>
+      <a href="../../index.html#games">All games</a>
+    </nav>
+  </header>
+
+  <main id="main" class="game-page">
+    <h1>Zombie Island</h1>
+    <p class="subtitle">The Hunt for Flint's Treasure</p>
+
+    <div class="game-wrap">
+      <section id="howto" class="howto" aria-labelledby="howto-title">
+        <h2 id="howto-title">How to play</h2>
+        <dl>
+          <dt>Your goal</dt>
+          <dd>You are Jim Hawkins. Grab Flint's treasure chest, then carry it back to the boat.</dd>
+          <dt>Controls</dt>
+          <dd>Tap a square next to Jim, tap the arrow buttons, or use the arrow keys (or W A S D). <strong>Wait</strong> (or Space) stands still for a turn. Found Ben Gunn's cheese? <strong>Hold Still</strong> (or H) freezes the zombies once.</dd>
+          <dt>The zombies</dt>
+          <dd>Every time you move, each zombie takes one step toward you. Lead them into trees, rocks or each other!</dd>
+          <dt>Win</dt>
+          <dd>Get the chest to the boat on all 3 levels.</dd>
+          <dt>Lose</dt>
+          <dd>A zombie reaches you. Then just try that level again.</dd>
+        </dl>
+        <button type="button" class="play" id="howto-play">Play</button>
+      </section>
+
+      <canvas id="board" width="480" height="480" tabindex="0"
+              aria-label="Game board. Use arrow keys, the buttons below, or tap a square next to Jim to move."></canvas>
+      <p id="status" class="status" aria-live="polite">Press Start to play.</p>
+
+      <div class="controls">
+        <button type="button" id="primary" class="primary">Start</button>
+        <div class="dpad" role="group" aria-label="Move">
+          <button type="button" data-action="N" class="up" aria-label="Move up">&#9650;</button>
+          <button type="button" data-action="W" class="left" aria-label="Move left">&#9664;</button>
+          <button type="button" data-action="wait" class="wait">Wait</button>
+          <button type="button" data-action="E" class="right" aria-label="Move right">&#9654;</button>
+          <button type="button" data-action="S" class="down" aria-label="Move down">&#9660;</button>
+        </div>
+        <button type="button" data-action="hold" id="hold" class="hold">Hold Still (<span id="cheese-count">0</span>)</button>
+      </div>
+      <p class="howto-again"><button type="button" class="howto-link" id="howto-open">How to play</button></p>
+    </div>
+
+    <section class="how-to" aria-labelledby="how-to-play">
+      <h2 id="how-to-play">All the rules</h2>
+      <p>You are Jim Hawkins. Flint's treasure, and the only cure for the Black Rot, is buried somewhere on the island. The dead walk here, and they are coming for you.</p>
+      <ol>
+        <li>Walk to the <strong>treasure chest</strong> and pick it up.</li>
+        <li>Carry it back to the <strong>jolly-boat</strong> to escape.</li>
+      </ol>
+      <ul>
+        <li>Every time you move (or wait), each zombie takes one step toward you.</li>
+        <li>Zombies are not clever: they walk straight at you and get stuck behind palm trees and rocks.</li>
+        <li>If two zombies walk into the same square they crash into a <strong>pile of bones</strong> that nobody can cross.</li>
+        <li>Pick up <strong>Ben Gunn's cheese</strong> to use <strong>Hold Still</strong> once: the zombies skip their next step.</li>
+        <li>Pieces of eight are worth 10 points, the chest 100, and you get a bonus for finishing in few moves.</li>
+      </ul>
+      <p><strong>Keys:</strong> arrow keys or W A S D to move, Space to wait, H to Hold Still, R to retry, Enter to start or continue.</p>
+      <p>Best score: <span id="best">0</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../../index.html">Home</a> &middot; <a href="../../books/treasure-island-and-zombies.html">Back to the book</a></p>
+  </footer>
+
+  <script src="../shared/sound.js"></script>
+  <script>GameSound.init({ ambient: "waves" });</script>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+  <script type="module" src="view3d.js"></script>
+</body>
+</html>

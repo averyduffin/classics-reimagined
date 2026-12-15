@@ -1,0 +1,168 @@
+/* Halcyon Hotel page. Shared header/footer/colours come from css/site.css. */
+
+.game-page h1 {
+  margin-bottom: 0;
+}
+
+.subtitle {
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+.game-wrap {
+  position: relative;
+  max-width: 480px;
+  min-height: 30rem;
+  margin: 1rem auto;
+}
+
+/* The hotel: faded teal wallpaper, gold trim. */
+.hotel {
+  position: relative;
+  padding: 0.75rem;
+  border: 3px solid #b08d3c;
+  border-radius: 6px;
+  background: linear-gradient(#1d4e57, #10323a);
+  color: #f3ead2;
+}
+
+.floor-name {
+  margin: 0 0 0.4rem;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: #f0d78c;
+}
+
+.meter {
+  height: 0.6rem;
+  margin-bottom: 0.75rem;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 100%;
+  background: #f0d78c;
+  transition: width 0.3s;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.card-btn {
+  aspect-ratio: 4 / 5;
+  min-height: 3rem;
+  padding: 0.25rem;
+  border: 2px solid #b08d3c;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  /* card back: a little hotel "H" crest */
+  background: #7b2d26 radial-gradient(circle, #9c3d33 30%, transparent 32%);
+  color: #f0d78c;
+}
+
+.card-btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.card-btn .back {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.card-btn.up {
+  background: #fbf5e6;
+  color: #2b1d0e;
+}
+
+.card-btn.matched {
+  background: #dcedc8;
+  border-color: #558b2f;
+  color: #2b1d0e;
+  cursor: default;
+}
+
+.card-btn svg {
+  width: 70%;
+  height: auto;
+}
+
+.card-btn:disabled {
+  cursor: default;
+}
+
+.banner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 4px;
+  background: rgba(8, 24, 28, 0.85);
+  text-align: center;
+}
+
+.banner[hidden] {
+  display: none;
+}
+
+.banner p {
+  margin: 0.25rem 0;
+}
+
+.banner-title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #f0d78c;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0.5rem 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.controls .primary {
+  font: inherit;
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.controls .primary:hover {
+  background: var(--accent-dark);
+}
+
+.howto-again {
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+
+.how-to {
+  max-width: 40rem;
+  margin: 2rem auto 0;
+}

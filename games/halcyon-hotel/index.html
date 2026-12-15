@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halcyon Hotel: Don't Forget | Avery Duffin</title>
+  <meta name="description" content="A free memory game based on Peter Pan and the Halcyon Hotel. Match the keepsakes from home before the Halcyon makes you forget.">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="canonical" href="https://averyduffin.github.io/classics-reimagined/games/halcyon-hotel/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Avery Duffin | Classics Reimagined">
+  <meta property="og:title" content="Halcyon Hotel: Don't Forget | Avery Duffin">
+  <meta property="og:description" content="A free memory game based on Peter Pan and the Halcyon Hotel. Match the keepsakes from home before the Halcyon makes you forget.">
+  <meta property="og:url" content="https://averyduffin.github.io/classics-reimagined/games/halcyon-hotel/index.html">
+  <meta property="og:image" content="https://averyduffin.github.io/classics-reimagined/images/covers/peter-pan-and-the-halcyon-hotel.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Cloudflare Web Analytics (free, no cookies). `npm run build` copies this file into the <head> of every page.
+     To turn it on: Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site, copy the token,
+     paste it in place of YOUR_TOKEN_HERE below, and remove the "<!--" and "-->" around the script line. -->
+<!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script> -->
+</head>
+<body class="theme-star">
+  <a class="skip" href="#main">Skip to the game</a>
+  <header class="site-header">
+    <nav aria-label="Site">
+      <a class="site-name" href="../../index.html">Classics Reimagined</a>
+      <a href="../../books/peter-pan-and-the-halcyon-hotel.html">Peter Pan and the Halcyon Hotel</a>
+      <a href="../../index.html#games">All games</a>
+    </nav>
+  </header>
+
+  <main id="main" class="game-page">
+    <h1>Halcyon Hotel</h1>
+    <p class="subtitle">Don't Forget</p>
+
+    <div class="game-wrap">
+      <section id="howto" class="howto" aria-labelledby="howto-title">
+        <h2 id="howto-title">How to play</h2>
+        <dl>
+          <dt>Your goal</dt>
+          <dd>Help Wendy climb the Halcyon Hotel. On each floor, find the <strong>pairs</strong> of keepsakes from home.</dd>
+          <dt>Controls</dt>
+          <dd>Tap a card to turn it over, then tap another. On a keyboard, use Tab to pick a card and Enter to turn it.</dd>
+          <dt>Remember!</dt>
+          <dd>A matching pair stays face up. A wrong pair turns back over, and the hotel makes you forget a little.</dd>
+          <dt>Win</dt>
+          <dd>Match every pair on all 3 floors.</dd>
+          <dt>Lose</dt>
+          <dd>Your <strong>remembering</strong> runs out. Then just try that floor again.</dd>
+        </dl>
+        <button type="button" class="play" id="howto-play">Play</button>
+      </section>
+
+      <div class="hotel">
+        <p class="floor-name" id="floor-name">The Grand Lobby</p>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
+        <div id="cards" class="cards" role="group" aria-label="Cards"></div>
+        <div class="banner" id="banner" hidden>
+          <p class="banner-title" id="banner-title"></p>
+          <p id="banner-text"></p>
+        </div>
+      </div>
+      <p id="status" class="status" aria-live="polite">Read how to play, then press Play.</p>
+
+      <div class="controls">
+        <button type="button" id="primary" class="primary">Start</button>
+      </div>
+      <p class="howto-again"><button type="button" class="howto-link" id="howto-open">How to play</button></p>
+    </div>
+
+    <section class="how-to" aria-labelledby="rules">
+      <h2 id="rules">All the rules</h2>
+      <p>The Halcyon is a grand star-liner hotel, stranded in the dark. Its waterslides never close and its games never end, and every child who stays there slowly forgets home. Wendy has to hold on to what she remembers.</p>
+      <ul>
+        <li>Each floor has cards face down. Every picture appears on exactly two cards.</li>
+        <li>Turn over two cards. If they match, they stay up. If not, they turn back over after a moment (or as soon as you pick your next card).</li>
+        <li>Every wrong pair uses up one <strong>remembering</strong>. The bar above the cards shows how much you have left.</li>
+        <li>Floor 1 has 6 pairs, floor 2 has 8, and floor 3 has 10. The cards are shuffled again every time you play a floor.</li>
+        <li>Score: 100 for each floor, plus 10 for every remembering you still have.</li>
+      </ul>
+      <p><strong>Keys:</strong> Tab and Shift+Tab move between cards, Enter or Space turns one over, R restarts the floor.</p>
+      <p>Best score: <span id="best">0</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../../index.html">Home</a> &middot; <a href="../../books/peter-pan-and-the-halcyon-hotel.html">Back to the book</a></p>
+  </footer>
+
+  <script src="../shared/sound.js"></script>
+  <script>GameSound.init({ ambient: "none" });</script>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
